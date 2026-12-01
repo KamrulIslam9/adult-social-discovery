@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeX 18+ | Adult Social & Live Chat Discovery</title>
+    <meta name="description" content="Discover online 18+ adult social profiles, live chat rooms, and trending creators near you.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ================================================================= -->
+    <!-- ADSTERRA SCRIPT HOOK: POPUNDER / ANTI-ADBLOCK SCRIPT PLACEHOLDER -->
+    <!-- ================================================================= -->
+    <!-- 
+        PASTE YOUR ADSTERRA POPUNDER / DIRECT CODE SCRIPT HERE
+        Example:
+        <script type='text/javascript' src='//pl12345678.highcpmgate.com/xx/xx/xx/xxxxxxxx.js'></script>
+    -->
+    <script id="adsterra-popunder-slot">
+        /* Adsterra Popunder Script Placeholder */
+        console.log("[Adsterra Integration] Popunder script hook ready.");
+    </script>
+    <!-- ================================================================= -->
+
+    <!-- ================================================================= -->
+    <!-- ADSTERRA SCRIPT HOOK: SOCIAL BAR SCRIPT PLACEHOLDER              -->
+    <!-- ================================================================= -->
+    <!-- 
+        PASTE YOUR ADSTERRA SOCIAL BAR SCRIPT HERE
+        Example:
+        <script type='text/javascript' src='//pl12345679.highcpmgate.com/yy/yy/yy/yyyyyyyy.js'></script>
+    -->
+    <script id="adsterra-socialbar-slot">
+        /* Adsterra Social Bar Script Placeholder */
+        console.log("[Adsterra Integration] Social Bar script hook ready.");
+    </script>
+    <!-- ================================================================= -->
+</head>
+<body>
+
+    <!-- 18+ AGE GATE VERIFICATION MODAL -->
+    <div id="age-gate-modal" class="modal-overlay active">
+        <div class="modal-card age-gate-card">
+            <div class="age-gate-header">
+                <div class="badge-18plus">18+</div>
+                <h2>Adults Only (18+)</h2>
+                <p>Welcome to VibeX Social Discovery. This website contains adult-oriented content, live chat rooms, and social networking features intended strictly for adults aged 18 or older.</p>
+            </div>
+            
+            <div class="age-gate-warning">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <span>Please confirm your age to proceed.</span>
+            </div>
+
+            <div class="age-gate-actions">
+                <button id="btn-accept-age" class="btn btn-primary btn-block btn-lg">
+                    <span>🔥 I am 18 or Older — Enter</span>
+                </button>
+                <button id="btn-decline-age" class="btn btn-secondary btn-block">
+                    Exit / Leave
+                </button>
+            </div>
+
+            <div class="age-gate-footer">
+                <p>By entering, you agree to our <a href="#" onclick="openLegalModal('terms')">Terms of Service</a>, <a href="#" onclick="openLegalModal('privacy')">Privacy Policy</a>, and <a href="#" onclick="openLegalModal('guidelines')">18+ Guidelines</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP STICKY AD BANNER CONTAINER (320x50 / 728x90) -->
+    <div class="ad-sticky-container ad-sticky-top" id="adsterra-top-banner-container">
+        <!-- ================================================================= -->
+        <!-- ADSTERRA AD SLOT: TOP STICKY BANNER (320x50 Mobile / 728x90 Desktop) -->
+        <!-- ================================================================= -->
+        <div class="ad-placeholder-box">
+            <span class="ad-label">SPONSORED ADVERTISEMENT</span>
+            <div class="ad-code-wrapper" id="adsterra-top-banner">
+                <!-- PASTE ADSTERRA TOP BANNER SCRIPT OR IFRAME HERE -->
+                <div class="ad-fallback-banner" onclick="handleSmartlinkClick('TopBannerAd')">
+                    <span class="ad-badge">AD</span>
+                    <span class="ad-text">🔥 Meet Hot Singles Online Near You! — Click Here</span>
+                </div>
+            </div>
+        </div>
+        <!-- ================================================================= -->
+    </div>
+
+    <!-- MAIN APP HEADER -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-wrapper">
+                <a href="#" class="brand-logo">
+                    <span class="logo-icon">🔥</span>
+                    <span class="logo-text">Vibe<span class="logo-highlight">X</span></span>
+                    <span class="badge-age">18+</span>
+                </a>
+            </div>
+
+            <!-- SEARCH BAR -->
+            <div class="search-wrapper">
+                <div class="search-input-box">
+                    <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    <input type="text" id="search-input" placeholder="Search profiles, tags, location..." autocomplete="off">
+                    <button id="search-clear" class="btn-clear hidden">&times;</button>
+                </div>
+            </div>
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+                <button class="btn btn-icon" id="btn-favorites" title="Favorites">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-0-6.364-4.5 4.5 0 00-6.364 0L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    <span class="badge-count" id="fav-count">0</span>
+                </button>
+                <button class="btn btn-accent btn-sm header-cta" onclick="handleSmartlinkClick('HeaderVIP')">
+                    ⚡ Go VIP
+                </button>
+            </div>
+        </div>
+
+        <!-- QUICK FILTER TABS -->
+        <nav class="filter-tabs-nav">
+            <div class="filter-tabs-container" id="filter-tabs">
+                <button class="tab-btn active" data-category="all">
+                    <span>🔥 All</span>
+                </button>
+                <button class="tab-btn" data-category="trending">
+                    <span>📈 Trending</span>
+                </button>
+                <button class="tab-btn" data-category="online">
+                    <span class="status-dot green"></span> Online Now
+                </button>
+                <button class="tab-btn" data-category="new">
+                    <span>✨ New Profiles</span>
+                </button>
+                <button class="tab-btn" data-category="live">
+                    <span class="status-dot red"></span> Live Rooms
+                </button>
+                <button class="tab-btn" data-category="couples">
+                    <span>👩‍❤️‍👨 Couples</span>
+                </button>
+                <button class="tab-btn" data-category="vip">
+                    <span>👑 VIP Verified</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="main-layout">
+        <!-- STATS & SUBHEADER -->
+        <div class="community-banner">
+            <div class="community-info">
+                <h1>Adult Social & Chat Community</h1>
+                <p>Connect with verified 18+ members, join private live chat rooms, or meet local matches.</p>
+            </div>
+            <div class="community-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="stat-online">3,428</span>
+                    <span class="stat-label">Online</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">128</span>
+                    <span class="stat-label">Live Rooms</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CARDS FEED DIRECTORY -->
+        <section class="feed-section">
+            <div class="feed-header">
+                <h2 id="feed-title">Featured Discovery Feed</h2>
+                <div class="feed-sorting">
+                    <label for="sort-select">Sort by:</label>
+                    <select id="sort-select" class="select-input">
+                        <option value="recommended">Recommended</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest First</option>
+                        <option value="age">Age</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- FEED GRID (DYNAMICALLY POPULATED WITH CARDS & ADSTERRA NATIVE ADS) -->
+            <div class="card-grid" id="card-grid">
+                <!-- Profile Cards and In-Feed Native Ads will be injected here via app.js -->
+            </div>
+
+            <!-- EMPTY RESULTS MSG -->
+            <div id="no-results" class="no-results hidden">
+                <div class="no-results-icon">🔍</div>
+                <h3>No matching profiles found</h3>
+                <p>Try resetting filters or searching with different keywords.</p>
+                <button class="btn btn-secondary" onclick="resetFilters()">Reset All Filters</button>
+            </div>
+        </section>
+
+        <!-- BOTTOM FEATURED PROMO / CALL-TO-ACTION -->
+        <section class="promo-box-section">
+            <div class="promo-card" onclick="handleSmartlinkClick('BottomPromoBanner')">
+                <div class="promo-content">
+                    <span class="promo-badge">PROMO</span>
+                    <h3>Looking for instant 1-on-1 private video chat?</h3>
+                    <p>Connect with live active models near your location in less than 30 seconds.</p>
+                </div>
+                <button class="btn btn-primary btn-glow">
+                    Start Instant Match 🔥
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-logo">
+                    <span class="logo-icon">🔥</span>
+                    <span class="logo-text">Vibe<span class="logo-highlight">X</span></span>
+                    <span class="badge-age">18+</span>
+                </div>
+                <p class="footer-tagline">The premier 18+ adult social discovery and live room network.</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('trending')">Trending Profiles</a></li>
+                        <li><a href="#" onclick="filterByCategory('live')">Live Stream Rooms</a></li>
+                        <li><a href="#" onclick="filterByCategory('online')">Active Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal & Safety</h4>
+                    <ul>
+                        <li><a href="#" onclick="openLegalModal('terms')">Terms of Service</a></li>
+                        <li><a href="#" onclick="openLegalModal('privacy')">Privacy Policy</a></li>
+                        <li><a href="#" onclick="openLegalModal('guidelines')">2257 Compliance & 18+ Rules</a></li>
+                        <li><a href="#" onclick="openLegalModal('report')">Report Abuse</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VibeX Network. Strictly 18+ Adult Content. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="mobile-bottom-nav">
+        <a href="#" class="nav-item active" data-tab="home" onclick="navToHome(event)">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="live" onclick="filterByCategory('live')">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Live</span>
+        </a>
+        <a href="#" class="nav-item nav-item-cta" onclick="handleSmartlinkClick('MobileNavSmartlink')">
+            <div class="cta-circle">🔥</div>
+            <span>Match</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="favorites" onclick="showFavorites(event)">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-0-6.364-4.5 4.5 0 00-6.364 0L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span>Saved</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openLegalModal('guidelines')">
+            <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Safety</span>
+        </a>
+    </nav>
+
+    <!-- BOTTOM STICKY AD BANNER CONTAINER (320x50 Mobile / 728x90 Desktop) -->
+    <div class="ad-sticky-container ad-sticky-bottom" id="adsterra-bottom-banner-container">
+        <!-- ================================================================= -->
+        <!-- ADSTERRA AD SLOT: BOTTOM STICKY BANNER                            -->
+        <!-- ================================================================= -->
+        <div class="ad-placeholder-box">
+            <div class="ad-code-wrapper" id="adsterra-bottom-banner">
+                <!-- PASTE ADSTERRA BOTTOM BANNER SCRIPT OR IFRAME HERE -->
+                <div class="ad-fallback-banner ad-dark" onclick="handleSmartlinkClick('BottomStickyBanner')">
+                    <span class="ad-badge">SPONSORED</span>
+                    <span class="ad-text">💬 Join 1,000+ Active Members Chatting Live Right Now! &rarr;</span>
+                </div>
+            </div>
+            <button class="ad-close-btn" onclick="closeBottomAd()" title="Close Ad">&times;</button>
+        </div>
+        <!-- ================================================================= -->
+    </div>
+
+    <!-- PROFILE / ROOM PREVIEW QUICK MODAL -->
+    <div id="profile-modal" class="modal-overlay hidden">
+        <div class="modal-card profile-preview-card">
+            <button class="modal-close-btn" onclick="closeProfileModal()">&times;</button>
+            <div id="profile-modal-content">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LEGAL / TERMS / GUIDELINES MODAL -->
+    <div id="legal-modal" class="modal-overlay hidden">
+        <div class="modal-card legal-modal-card">
+            <button class="modal-close-btn" onclick="closeLegalModal()">&times;</button>
+            <h3 id="legal-modal-title">Terms & Compliance</h3>
+            <div id="legal-modal-body" class="legal-content">
+                <!-- Dynamic legal text -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary btn-block" onclick="closeLegalModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="app.js"></script>
+</body>
+</html>
