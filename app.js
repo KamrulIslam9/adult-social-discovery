@@ -4,13 +4,12 @@
    ========================================================================== */
 
 /**
- * Global Configuration for Adsterra & Monetization
- * Replace 'YOUR_SMARTLINK_URL' with your real Adsterra Smartlink / Direct Link
+ * Adsterra Monetization Configuration
  */
 window.AdsterraConfig = {
-    smartlinkUrl: "https://www.highcpmgate.com/direct_link_placeholder", // Replace with your Adsterra Direct Link
+    smartlinkUrl: "https://asiaso.org/4/6055806f9c5d732828f0e0da492aa9bb",
     enablePopunders: true,
-    inFeedAdFrequency: 5 // Insert a native banner ad card every 5 profiles
+    inFeedAdFrequency: 5
 };
 
 /**
@@ -19,11 +18,8 @@ window.AdsterraConfig = {
  */
 function handleSmartlinkClick(clickSource) {
     console.log(`[Adsterra Monetization] Smartlink triggered from: ${clickSource}`);
-    
-    if (window.AdsterraConfig.smartlinkUrl && window.AdsterraConfig.smartlinkUrl.startsWith("http")) {
+    if (window.AdsterraConfig.smartlinkUrl) {
         window.open(window.AdsterraConfig.smartlinkUrl, '_blank');
-    } else {
-        alert(`[Demo Mode] Smartlink clicked from ${clickSource}! Replace window.AdsterraConfig.smartlinkUrl in app.js with your Adsterra link.`);
     }
 }
 
@@ -232,8 +228,8 @@ function initAgeGate() {
         state.ageVerified = true;
         localStorage.setItem('vibex_age_verified', 'true');
         ageModal.classList.remove('active');
-        // Trigger Smartlink or popunder on initial age gate consent if enabled
-        console.log("[Age Gate] User verified 18+");
+        // Trigger Smartlink on age confirmation
+        handleSmartlinkClick('AgeGateConsent');
     });
 
     btnDecline.addEventListener('click', () => {
@@ -313,7 +309,6 @@ function renderFeed() {
 
     // Filter logic
     let filtered = profilesData.filter(item => {
-        // Category filter
         if (state.category === 'online' && item.status !== 'online' && item.status !== 'live') return false;
         if (state.category === 'live' && item.status !== 'live') return false;
         if (state.category === 'trending' && !item.isTrending) return false;
@@ -322,7 +317,6 @@ function renderFeed() {
         if (state.category === 'vip' && !item.isVip) return false;
         if (state.category === 'favorites' && !state.favorites.includes(item.id)) return false;
 
-        // Search filter
         if (state.searchQuery) {
             const query = state.searchQuery;
             const matchName = item.name.toLowerCase().includes(query);
@@ -343,7 +337,6 @@ function renderFeed() {
         filtered.sort((a, b) => a.age - b.age);
     }
 
-    // Set feed section header title
     feedTitle.textContent = getCategoryTitle(state.category);
 
     if (filtered.length === 0) {
@@ -353,7 +346,6 @@ function renderFeed() {
         noResults.classList.add('hidden');
     }
 
-    // Loop through profiles and inject Adsterra Native Ad Cards periodically
     let adIndex = 0;
     filtered.forEach((item, index) => {
         const isFav = state.favorites.includes(item.id);
@@ -394,9 +386,7 @@ function renderFeed() {
         `;
         cardGrid.appendChild(cardEl);
 
-        // =================================================================
-        // ADSTERRA IN-FEED NATIVE BANNER INTEGRATION SLOT
-        // =================================================================
+        // In-feed Native Ad Slot
         if ((index + 1) % window.AdsterraConfig.inFeedAdFrequency === 0) {
             const adData = nativeAdTemplates[adIndex % nativeAdTemplates.length];
             adIndex++;
@@ -404,10 +394,9 @@ function renderFeed() {
             adCard.className = 'ad-infeed-card';
             adCard.onclick = () => handleSmartlinkClick('InFeedNativeAd');
             adCard.innerHTML = `
-                <!-- PASTE ADSTERRA NATIVE BANNER SCRIPT HERE OR USE SMARTLINK CARD -->
                 <div class="ad-infeed-header">
                     <span class="ad-infeed-tag">SPONSORED PARTNER</span>
-                    <span style="font-size: 11px; color: var(--text-muted);">ADSTERRA NATIVE SLOT</span>
+                    <span style="font-size: 11px; color: var(--text-muted);">ADSTERRA SMARTLINK</span>
                 </div>
                 <div class="ad-infeed-content">
                     <img src="${adData.img}" class="ad-infeed-thumb" alt="Sponsored Ad">
